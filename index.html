@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Conheça o projeto Handebol na Escola, desenvolvido pelos estudantes do 7º ano.">
+
+    <title>Handebol na Escola | Página Principal</title>
+
+    <style>
+        /* CONFIGURAÇÕES GERAIS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f4f8;
+            color: #263238;
+            line-height: 1.7;
+        }
+
+        /* MENU DE NAVEGAÇÃO */
+        nav {
+            background-color: #102a43;
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 18px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background-color: #f9a826;
+            color: #102a43;
+        }
+
+        /* CABEÇALHO PRINCIPAL */
+        header {
+            background: linear-gradient(135deg, #075985, #04f214);
+            color: white;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            max-width: 850px;
+            margin: auto;
+            font-size: 18px;
+            color: #e0f2fe;
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 45px;
+        }
+
+        .titulo-secao {
+            color: #075985;
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        /* HISTÓRIA EM DUAS COLUNAS */
+        .historia-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .historia-card {
+            background-color: white;
+            padding: 28px;
+            border-radius: 14px;
+            border-top: 6px solid #f9a826;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .historia-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .historia-card h3 {
+            color: #075985;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        /* CONVITE PARA A CULMINÂNCIA */
+        .convite {
+            background: linear-gradient(135deg, #f9a826, #f97316);
+            color: #263238;
+            padding: 40px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .convite h2 {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .convite p {
+            max-width: 800px;
+            margin: 15px auto;
+        }
+
+        .informacoes-evento {
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 600px;
+            text-align: left;
+        }
+
+        .informacoes-evento p {
+            margin: 8px 0;
+            font-weight: bold;
+        }
+
+        /* ELEMENTO INTERATIVO */
+        .curiosidade {
+            background-color: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        details {
+            background-color: #e0f2fe;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 5px solid #075985;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: bold;
+            color: #075985;
+            font-size: 18px;
+        }
+
+        details p {
+            margin-top: 15px;
+        }
+
+        /* BOTÃO DA GALERIA */
+        .botao-galeria {
+            display: inline-block;
+            background-color: #075985;
+            color: white;
+            padding: 13px 25px;
+            margin-top: 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .botao-galeria:hover {
+            background-color: #102a43;
+            transform: scale(1.05);
+        }
+
+        /* RODAPÉ */
+        footer {
+            background-color: #102a43;
+            color: white;
+            text-align: center;
+            padding: 35px 15px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            margin: 5px;
+        }
+
+        .container-professores {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .professor-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background-color: #1b3d5e;
+            border: 2px solid #f9a826;
+            border-radius: 12px;
+            padding: 12px 18px;
+            text-align: left;
+        }
+
+        .foto-redonda {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #ffffff;
+        }
+
+        /* RESPONSIVIDADE PARA CELULARES */
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            .historia-container {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px;
+                font-size: 14px;
+            }
+
+            .convite {
+                padding: 25px 15px;
+            }
+
+            .titulo-secao {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav>
+        <a href="index.html">Página Principal</a>
+        <a href="galeria.html">Galeria e Mídias</a>
+    </nav>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <h1>🤾 Handebol na Escola</h1>
+
+        <p>
+            O handebol atua na escola como um esporte importante para a comunicação e motivação para o mundo dos esportes, principal inspiração para nós.
+        </p>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <!-- HISTÓRIA DO HANDEBOL -->
+        <section id="historia">
+
+            <h2 class="titulo-secao">
+                Conhecendo a História do Handebol
+            </h2>
+
+            <div class="historia-container">
+
+                <article class="historia-card">
+
+                    <h3>📜 A Origem do Handebol</h3>
+
+                    <p>
+                    O handebol foi criado em 1919, na Alemanha.
+            O esporte estreou nas Olimpíadas em 1936, nos Jogos de Berlim.
+            Uma equipe de handebol é formada por sete jogadores, sendo um goleiro.
+            Uma partida de handebol dura dois tempos de 30 minutos.
+            A medida oficial de uma quadra de handebol é 40 m x 20 m.
+        </p>
+                    </p>
+
+                    <p>
+                        
+                    </p>
+
+                </article>
+
+                <article class="historia-card">
+
+                    <h3>🌎 A definição do esporte</h3>
+
+                    <p>
+                        O handebol é um esporte coletivo de invasão disputado entre duas equipes. O objetivo é trocar passes, avançar pelo espaço de jogo e marcar gols na baliza adversária. Vence a equipe que fizer o maior número de gols.
+
+                        A bola é movimentada principalmente com as mãos, por meio de passes, dribles e arremessos. Como os jogadores atacam e defendem alternadamente, o handebol é um esporte dinâmico, marcado por deslocamentos rápidos, mudanças de direção e trabalho em equipe.
+                    </p>
+
+                    <p>
+                       
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONVITE ESPECIAL -->
+        <section id="culminancia">
+
+            <div class="convite">
+
+                <h2>🏆 Convite Especial</h2>
+
+                <h3>Uma manhã de esporte, aprendizagem, integração e conquistas!</h3>
+
+                <p>
+                    É com muita alegria que convidamos os pais, responsáveis e familiares para prestigiarem a culminância da Eletiva Handebol 2.0 – 2026, um momento especial para compartilhar as experiências, aprendizagens e conquistas construídas pelos estudantes ao longo deste período.
+
+Será uma oportunidade de celebrar o esporte, a amizade, o respeito, o trabalho em equipe e a superação, valorizando o protagonismo e a dedicação de cada estudante.
+                </p>
+
+                <div class="informacoes-evento">
+
+                    <p>🏫 Escola: Wanda Félix de Andrade</p>
+
+                    <p>📅 Data: 11 de dezembro de 2026 (sexta-feira)</p>
+
+                    <p>⏰ Horário: das 9h às 11h30</p>
+
+                    <p>📍 Local: quadra e pátio da escola</p>
+
+                </div>
+
+                <p>
+                    Sua presença é muito importante! Venha prestigiar nossos estudantes, conhecer um pouco do trabalho desenvolvido e celebrar conosco esse momento de integração e alegria.
+
+Esperamos por vocês! ❤️
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- CURIOSIDADE INTERATIVA -->
+        <section class="curiosidade">
+
+            <h2 class="titulo-secao">
+                🧠 Você Sabia?
+            </h2>
+
+            <details>
+
+                <summary>
+                    Clique aqui para descobrir uma curiosidade tática do handebol!
+                </summary>
+
+                <p>
+                    No handebol, uma equipe pode utilizar diferentes
+                    sistemas defensivos. Um dos mais conhecidos é o
+                    sistema 6:0, no qual os seis jogadores de linha
+                    ficam posicionados próximos à área do goleiro,
+                    formando uma barreira de proteção.
+                </p>
+
+                <p>
+                    Essa organização ajuda a dificultar os arremessos
+                    dos adversários e exige muita comunicação,
+                    atenção e trabalho em equipe!
+                </p>
+
+            </details>
+
+        </section>
+
+        <!-- ACESSO À GALERIA -->
+        <section style="text-align: center;">
+
+            <h2 class="titulo-secao">
+                📸 Confira Nossos Registros!
+            </h2>
+
+            <p>
+                Quer conhecer nossas atividades, fotografias
+                e vídeos durante as aulas de handebol?
+            </p>
+
+            <a href="galeria.html" class="botao-galeria">
+                Acessar Galeria e Mídias →
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+
+        <div class="container-professores">
+            <div class="professor-card">
+                <img src="professor-luis.jpg" alt="Professor Luis" class="foto-redonda">
+                <p><strong>Professor Luis</strong><br>História e Tecnologia</p>
+            </div>
+
+            <div class="professor-card">
+                <img src="professora-maria.jpg" alt="Professora Maria" class="foto-redonda">
+                <p><strong>Professor Maria</strong><br>Educação Física e EMA</p>
+            </div>
+        </div>
+
+        <p><strong>Eletiva: Handebol 2.0 | 2026</strong></p>
+
+        <p>Desenvolvido pelos estudantes do 7º ano do Ensino Fundamental.</p>
+
+        <p>  </p>
+
+        <p>© Todos os direitos reservados à turma do 7º ano.</p>
+
+    </footer>
+
+</body>
+
+</html>

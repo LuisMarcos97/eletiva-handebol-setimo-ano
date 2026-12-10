@@ -1,0 +1,233 @@
+/* CONFIGURAÇÕES GERAIS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f4f8;
+    color: #263238;
+    line-height: 1.7;
+}
+
+/* MENU DE NAVEGAÇÃO */
+nav {
+    background-color: #102a43;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 18px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: #f9a826;
+    color: #102a43;
+}
+
+/* CABEÇALHO */
+header {
+    background: linear-gradient(135deg, #075985, #04f214);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+header p {
+    max-width: 820px;
+    margin: auto;
+    font-size: 17px;
+    color: #e0f2fe;
+}
+
+/* CONTEÚDO PRINCIPAL */
+main {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 50px;
+}
+
+.titulo-secao {
+    color: #075985;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* GALERIA DE FOTOS */
+.galeria-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.galeria-item {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.galeria-item:hover {
+    transform: translateY(-5px);
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+}
+
+.galeria-item figcaption {
+    padding: 14px;
+    font-size: 14px;
+    color: #334e68;
+    text-align: center;
+}
+
+/* GALERIA DE VÍDEOS (2 EM CIMA E 2 EMBAIXO) */
+.videos-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.video-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+}
+
+.video-card h3 {
+    color: #075985;
+    margin-bottom: 14px;
+    font-size: 19px;
+    text-align: center;
+}
+
+.video-card video,
+.video-card iframe {
+    width: 100%;
+    height: 240px;
+    border-radius: 10px;
+    border: none;
+    background-color: #000000;
+}
+
+.video-card p {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #334e68;
+    text-align: center;
+}
+
+/* BOTÃO */
+.botao-galeria {
+    display: inline-block;
+    background-color: #075985;
+    color: white;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-galeria:hover {
+    background-color: #102a43;
+    transform: scale(1.05);
+}
+
+/* RODAPÉ E PROFESSORES */
+footer {
+    background-color: #102a43;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin: 5px;
+}
+
+.container-professores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.professor-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background-color: #1b3d5e;
+    border: 2px solid #f9a826;
+    border-radius: 12px;
+    padding: 12px 18px;
+    text-align: left;
+}
+
+.foto-redonda {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .galeria-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 28px;
+    }
+
+    .galeria-container,
+    .videos-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+        font-size: 14px;
+    }
+}
